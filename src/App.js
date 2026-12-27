@@ -1,33 +1,3 @@
-
-// import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-// import Login from "./../pages/Login";
-
-// function App() {
-//   return (
-//     <BrowserRouter>
-//       <Routes>
-//         <Route path="/" element={<Navigate to="/login" replace />} />
-//         <Route path="/login" element={<Login />} />
-//       </Routes>
-//     </BrowserRouter>
-//   );
-// }
-
-// export default App;
-
-// function App() {
-//   return (
-//     <div className="min-h-screen bg-krew-dark text-white flex items-center justify-center">
-//       <h1 className="text-5xl font-extrabold">
-//         krew<span className="text-krew-purple">.</span>
-//       </h1>
-//     </div>
-//   );
-// }
-
-// export default App;
-
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
