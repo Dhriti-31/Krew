@@ -136,7 +136,7 @@ function Dashboard() {
         <header className="flex justify-between items-center mb-7 sm:mb-10 gap-3">
           <div className="min-w-0">
             <p className="text-xs sm:text-sm text-[#89958A]">
-              Sunday, December 27, 2026
+              Tuesday, December 29, 2026
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold mt-1">
               Dashboard
