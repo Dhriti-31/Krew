@@ -10,98 +10,112 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex">
+    <div className="min-h-screen bg-[#F8FAF7] text-[#202820]">
 
-      {/* Left branding section */}
-      <div className="hidden lg:flex w-1/2 bg-[#0B0B12] text-white flex-col justify-between p-16">
+      {/* Navbar */}
+      <nav className="max-w-7xl mx-auto px-6 md:px-8 py-5 flex justify-between items-center">
+        <Link to="/" className="text-3xl font-bold tracking-tight">
+          krew<span className="text-[#6B9B70]">.</span>
+        </Link>
 
-        <h1 className="text-4xl font-extrabold">
-          krew<span className="text-[#8B5CF6]">.</span>
-        </h1>
+        <Link
+          to="/signup"
+          className="text-sm font-semibold text-[#477A55] hover:text-[#365F41]"
+        >
+          Create an account →
+        </Link>
+      </nav>
 
-        <div>
-          <h2 className="text-5xl font-bold leading-tight mb-6">
-            Great things happen when people connect.
-          </h2>
-
-          <p className="text-gray-400 text-lg max-w-md leading-relaxed">
-            Find your people, discover exciting ideas, and build something
-            meaningful together.
-          </p>
-        </div>
-
-        <p className="text-gray-500 text-sm">
-          © 2026 Krew. Built for creators.
-        </p>
-      </div>
-
-      {/* Right login section */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8">
+      {/* Login section */}
+      <div className="min-h-[85vh] flex items-center justify-center px-6 py-12">
 
         <div className="w-full max-w-md">
 
-          <div className="mb-10">
-            <h2 className="text-3xl font-bold text-gray-900">
+          {/* Heading */}
+          <div className="text-center mb-9">
+            <div className="w-14 h-14 bg-[#E5F0E5] rounded-2xl flex items-center justify-center text-2xl text-[#477A55] mx-auto mb-5">
+              ✦
+            </div>
+
+            <h2 className="text-3xl font-bold text-[#202820]">
               Welcome back!
             </h2>
 
-            <p className="text-gray-500 mt-2">
+            <p className="text-[#718071] mt-3">
               Sign in to continue building with your krew.
             </p>
           </div>
 
-          <form className="space-y-5" onSubmit={handleLogin}>
+          {/* Form Card */}
+          <div className="bg-white border border-[#E3EAE0] rounded-3xl p-7 md:p-9 shadow-sm">
 
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
-                Personal Email
-              </label>
+            <form className="space-y-5" onSubmit={handleLogin}>
 
-              <input
-                type="email"
-                required
-                placeholder="yourname@kiit.ac.in"
-                className="w-full text-gray-900 placeholder:text-gray-400 border border-gray-200 rounded-xl px-4 py-3.5 outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-purple-100 transition"
-              />
-            </div>
-
-            <div>
-              <div className="flex justify-between mb-2">
-                <label className="text-sm font-semibold text-gray-700">
-                  Password
+              <div>
+                <label className="block text-sm font-semibold text-[#344536] mb-2">
+                  Personal Email
                 </label>
 
-                <button type="button" className="text-sm text-[#8B5CF6] font-semibold">
-                  Forgot password?
-                </button>
+                <input
+                  type="email"
+                  required
+                  placeholder="yourname@kiit.ac.in"
+                  className="w-full text-[#202820] placeholder:text-[#A0AAA0] bg-[#FBFCFA] border border-[#E1E8DE] rounded-xl px-4 py-3.5 outline-none focus:border-[#82AD83] focus:ring-2 focus:ring-[#E5F0E5] transition"
+                />
               </div>
 
-              <input
-                type="password"
-                required
-                placeholder="Enter your password"
-                className="w-full text-gray-900 placeholder:text-gray-400 border border-gray-200 rounded-xl px-4 py-3.5 outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-purple-100 transition"
-              />
+              <div>
+                <div className="flex justify-between mb-2">
+                  <label className="text-sm font-semibold text-[#344536]">
+                    Password
+                  </label>
+
+                  <button
+                    type="button"
+                    className="text-sm text-[#56845D] font-semibold hover:text-[#365F41]"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+
+                <input
+                  type="password"
+                  required
+                  placeholder="Enter your password"
+                  className="w-full text-[#202820] placeholder:text-[#A0AAA0] bg-[#FBFCFA] border border-[#E1E8DE] rounded-xl px-4 py-3.5 outline-none focus:border-[#82AD83] focus:ring-2 focus:ring-[#E5F0E5] transition"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-[#477A55] hover:bg-[#365F41] text-white font-semibold py-4 rounded-xl shadow-sm transition"
+              >
+                Sign in →
+              </button>
+
+            </form>
+
+            <div className="flex items-center gap-3 my-7">
+              <div className="flex-1 h-px bg-[#E8EDE6]" />
+              <span className="text-xs text-[#9AA59A]">NEW TO KREW?</span>
+              <div className="flex-1 h-px bg-[#E8EDE6]" />
             </div>
 
-            <button
-              type="submit"
-              className="w-full bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold py-4 rounded-xl shadow-lg shadow-purple-200 transition"
+            <Link
+              to="/signup"
+              className="block text-center w-full border border-[#DCE7D9] hover:bg-[#F1F6EF] text-[#477A55] font-semibold py-3.5 rounded-xl transition"
             >
-              Sign in
-            </button>
-
-          </form>
-
-          <p className="text-center text-gray-500 mt-8">
-            Don't have an account?{" "}
-            <Link to="/signup" className="text-[#8B5CF6] font-semibold">
-              Create account
+              Create your account
             </Link>
+
+          </div>
+
+          <p className="text-center text-xs text-[#9AA59A] mt-8 leading-relaxed">
+            By continuing, you agree to Krew's Terms of Service and Privacy Policy.
           </p>
 
-          <p className="text-center text-xs text-gray-400 mt-12">
-            By continuing, you agree to Krew's Terms of Service and Privacy Policy.
+          <p className="text-center text-sm text-[#8A968A] mt-6">
+            Made for the KIIT student community.
           </p>
 
         </div>
