@@ -27,7 +27,7 @@ function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F6F7F1] text-[#171B16] overflow-x-hidden">
+    <div className="min-h-screen bg-[#F6F7F1] text-[#171B16] dark:bg-[#101510] dark:text-[#EDF4EA] overflow-x-hidden transition-colors duration-300">
       <style>{`
         @keyframes curtainDrop {
           0% { transform: translateY(-110%); opacity: 0; }
@@ -194,52 +194,60 @@ function Home() {
       </section>
 
       {/* INTRODUCTION */}
-      <section id="about" className="bg-[#F6F7F1] px-5 sm:px-8 pt-24 pb-16">
+      <section
+        id="about"
+        className="bg-[#F6F7F1] dark:bg-[#101510] px-5 sm:px-8 pt-24 pb-16 transition-colors duration-300"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mx-auto text-center mb-20">
-            <p className="text-[#789568] text-xs font-bold tracking-[0.25em] uppercase mb-5">
+            <p className="text-[#789568] dark:text-[#B9EF80] text-xs font-bold tracking-[0.25em] uppercase mb-5">
               A little about us
             </p>
-            {/* <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight">
-              Your ideas need more than just a screen.
-            </h2> */}
-            <p className="text-[#687064] text-base sm:text-lg leading-relaxed mt-6 max-w-2xl mx-auto">
+
+            <p className="text-[#687064] dark:text-[#A1ADA3] text-base sm:text-lg leading-relaxed mt-6 max-w-2xl mx-auto">
               Krew is where curious minds meet ambitious ideas. Find people
               who share your spark, bring different skills to the table, and
-              turn those "what ifs" into something real. Got an idea at 2 AM? A project you've been dreaming about? Or just the urge to build something cool? There's "krew" for it. Because the best
-              things are rarely built alone.
+              turn those "what ifs" into something real. Got an idea at 2 AM?
+              A project you've been dreaming about? Or just the urge to build
+              something cool? There's "krew" for it. Because the best things
+              are rarely built alone.
             </p>
           </div>
 
           {/* FLOATING BENEFIT PILLS */}
           <div className="relative max-w-5xl mx-auto min-h-[230px] sm:min-h-[250px] mb-16">
             <div className="absolute top-2 left-[4%] sm:left-[12%] rotate-[-8deg]">
-              <span className="inline-block bg-[#DDECCF] text-[#425B37] px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-medium shadow-sm">
+              <span className="inline-block bg-[#DDECCF] dark:bg-[#293B2C] text-[#425B37] dark:text-[#C6E9B3] px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-medium shadow-sm">
                 ✳ Discover Projects
               </span>
             </div>
+
             <div className="absolute top-6 right-[2%] sm:right-[12%] rotate-[7deg]">
-              <span className="inline-block bg-[#E8EBDD] text-[#485542] px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-medium shadow-sm">
+              <span className="inline-block bg-[#E8EBDD] dark:bg-[#30392C] text-[#485542] dark:text-[#D0D9B9] px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-medium shadow-sm">
                 ◎ Find Collaborators
               </span>
             </div>
+
             <div className="absolute top-[85px] left-[18%] sm:left-[27%] rotate-[5deg]">
               <span className="inline-block bg-[#B9EF80] text-[#263A20] px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-semibold shadow-sm">
                 ↗ Build Teams
               </span>
             </div>
+
             <div className="absolute top-[105px] right-[4%] sm:right-[17%] rotate-[-6deg]">
-              <span className="inline-block bg-white text-[#4B5944] border border-[#E5E9DF] px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-medium shadow-sm">
+              <span className="inline-block bg-white dark:bg-[#1A231C] text-[#4B5944] dark:text-[#D0DCCF] border border-[#E5E9DF] dark:border-[#344136] px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-medium shadow-sm">
                 ♡ Share Ideas
               </span>
             </div>
+
             <div className="absolute bottom-8 left-[5%] sm:left-[16%] rotate-[6deg]">
-              <span className="inline-block bg-[#E8EBDD] text-[#485542] px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-medium shadow-sm">
+              <span className="inline-block bg-[#E8EBDD] dark:bg-[#30392C] text-[#485542] dark:text-[#D0D9B9] px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-medium shadow-sm">
                 ✧ Learn Together
               </span>
             </div>
+
             <div className="absolute bottom-4 right-[5%] sm:right-[15%] rotate-[-7deg]">
-              <span className="inline-block bg-[#DDECCF] text-[#425B37] px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-medium shadow-sm">
+              <span className="inline-block bg-[#DDECCF] dark:bg-[#293B2C] text-[#425B37] dark:text-[#C6E9B3] px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-medium shadow-sm">
                 ⬡ Showcase Work
               </span>
             </div>
@@ -250,13 +258,17 @@ function Home() {
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="bg-[#111510] text-white rounded-[28px] p-8 sm:p-9 min-h-[270px] hover:-translate-y-2 transition duration-300"
+                className="bg-[#111510] dark:bg-[#1A231C] border border-transparent dark:border-[#2D3A2F] text-white rounded-[28px] p-8 sm:p-9 min-h-[270px] hover:-translate-y-2 transition duration-300"
               >
                 <div className="w-12 h-12 rounded-2xl bg-[#B9EF80] text-[#172016] flex items-center justify-center text-2xl mb-9">
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
-                <p className="text-white/55 text-sm leading-relaxed">
+
+                <h3 className="text-xl font-semibold mb-3">
+                  {feature.title}
+                </h3>
+
+                <p className="text-white/55 dark:text-[#A1ADA3] text-sm leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -266,20 +278,26 @@ function Home() {
       </section>
 
       {/* COMMUNITY CTA */}
-      <section id="community" className="bg-[#F6F7F1] px-5 sm:px-8 pb-24">
-        <div className="max-w-6xl mx-auto rounded-[32px] bg-[#DDECCF] px-7 sm:px-14 py-16 text-center">
-          <p className="text-[#68835B] text-xs font-bold tracking-[0.2em] uppercase mb-5">
+      <section
+        id="community"
+        className="bg-[#F6F7F1] dark:bg-[#101510] px-5 sm:px-8 pb-24 transition-colors duration-300"
+      >
+        <div className="max-w-6xl mx-auto rounded-[32px] bg-[#DDECCF] dark:bg-[#1D2A1F] border border-transparent dark:border-[#344136] px-7 sm:px-14 py-16 text-center transition-colors">
+          <p className="text-[#68835B] dark:text-[#B9EF80] text-xs font-bold tracking-[0.2em] uppercase mb-5">
             Your next chapter starts here
           </p>
-          <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight">
+
+          <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#171B16] dark:text-[#EDF4EA]">
             Don't build alone.
           </h2>
-          <p className="text-[#58664F] mt-5 mb-9">
+
+          <p className="text-[#58664F] dark:text-[#A1ADA3] mt-5 mb-9">
             Find your people. Create something meaningful.
           </p>
+
           <Link
             to="/signup"
-            className="inline-block bg-[#111510] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#30392C] transition"
+            className="inline-block bg-[#111510] dark:bg-[#B9EF80] text-white dark:text-[#172016] px-8 py-4 rounded-full font-semibold hover:bg-[#30392C] dark:hover:bg-[#CDF9A0] transition"
           >
             Join Krew <span className="ml-2">↗</span>
           </Link>
@@ -292,9 +310,11 @@ function Home() {
           <Link to="/" className="text-2xl font-bold">
             krew<span className="text-[#B9EF80]">.</span>
           </Link>
+
           <p className="text-white/50 text-sm">
             Find your people. Build your ideas.
           </p>
+
           <p className="text-white/40 text-xs">
             © 2026 Krew. Made for creators.
           </p>

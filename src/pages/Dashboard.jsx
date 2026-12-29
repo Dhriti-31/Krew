@@ -23,7 +23,7 @@ function Dashboard() {
       level: "Beginner",
       members: "2 / 5",
       icon: "🔎",
-      color: "bg-[#EAF3E7]",
+      color: "bg-[#EAF3E7] dark:bg-[#243329]",
     },
     {
       name: "Campus Bus Tracker",
@@ -32,19 +32,26 @@ function Dashboard() {
       level: "Intermediate",
       members: "3 / 5",
       icon: "🚌",
-      color: "bg-[#EAF1F8]",
+      color: "bg-[#EAF1F8] dark:bg-[#252F3B]",
     },
   ];
 
   const closeMenu = () => setMenuOpen(false);
 
-  return (
-    <div className="min-h-screen bg-[#F7FAF7] text-[#17251C]">
+  const navStyle = (active) =>
+    `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${
+      active
+        ? "bg-[#E5F1E6] text-[#477B50] dark:bg-[#263A2B] dark:text-[#B9EF80]"
+        : "text-[#778278] hover:bg-[#F2F7F2] hover:text-[#477B50] dark:text-[#A1ADA3] dark:hover:bg-[#242D26] dark:hover:text-[#B9EF80]"
+    }`;
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-64 bg-white border-r border-[#E7EDE7] p-6 flex-col fixed inset-y-0 left-0 z-30">
+  return (
+    <div className="min-h-screen bg-[#F7FAF7] text-[#17251C] dark:bg-[#101510] dark:text-[#EDF4EA] transition-colors duration-300">
+
+      {/* DESKTOP SIDEBAR */}
+      <aside className="hidden md:flex w-64 bg-white dark:bg-[#171E18] border-r border-[#E7EDE7] dark:border-[#29352B] p-6 flex-col fixed inset-y-0 left-0 z-30 transition-colors">
         <Link to="/dashboard" className="text-3xl font-bold mb-12">
-          krew<span className="text-[#69A878]">.</span>
+          krew<span className="text-[#69A878] dark:text-[#B9EF80]">.</span>
         </Link>
 
         <p className="text-xs font-bold tracking-widest text-[#A0AAA1] mb-5">
@@ -56,11 +63,7 @@ function Dashboard() {
             <Link
               key={item.name}
               to={item.path}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${
-                item.name === "Dashboard"
-                  ? "bg-[#E5F1E6] text-[#477B50]"
-                  : "text-[#778278] hover:bg-[#F2F7F2] hover:text-[#477B50]"
-              }`}
+              className={navStyle(item.name === "Dashboard")}
             >
               <span className="text-lg">{item.icon}</span>
               {item.name}
@@ -68,9 +71,9 @@ function Dashboard() {
           ))}
         </nav>
 
-        <div className="mt-auto border-t border-[#EAEFEA] pt-5">
+        <div className="mt-auto border-t border-[#EAEFEA] dark:border-[#29352B] pt-5">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 shrink-0 rounded-full bg-[#DCEFE0] flex items-center justify-center text-[#47734F] font-bold">
+            <div className="w-10 h-10 shrink-0 rounded-full bg-[#DCEFE0] dark:bg-[#304532] flex items-center justify-center text-[#47734F] dark:text-[#B9EF80] font-bold">
               D
             </div>
             <div>
@@ -81,43 +84,39 @@ function Dashboard() {
         </div>
       </aside>
 
-      {/* Mobile Navigation */}
-      <div className="md:hidden bg-white border-b border-[#E7EDE7] sticky top-0 z-40">
+      {/* MOBILE NAVIGATION */}
+      <div className="md:hidden bg-white dark:bg-[#171E18] border-b border-[#E7EDE7] dark:border-[#29352B] sticky top-0 z-40 transition-colors">
         <div className="px-5 py-4 flex items-center justify-between">
           <Link to="/dashboard" className="text-3xl font-bold">
-            krew<span className="text-[#69A878]">.</span>
+            krew<span className="text-[#69A878] dark:text-[#B9EF80]">.</span>
           </Link>
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
-            className="w-11 h-11 rounded-xl bg-[#EDF5ED] text-[#477B50] flex items-center justify-center text-2xl"
+            className="w-11 h-11 rounded-xl bg-[#EDF5ED] dark:bg-[#263A2B] text-[#477B50] dark:text-[#B9EF80] flex items-center justify-center text-2xl"
           >
             {menuOpen ? "×" : "☰"}
           </button>
         </div>
 
         {menuOpen && (
-          <nav className="px-5 pb-5 space-y-2 border-t border-[#EDF1ED] pt-4">
+          <nav className="px-5 pb-5 space-y-2 border-t border-[#EDF1ED] dark:border-[#29352B] pt-4">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
                 onClick={closeMenu}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium ${
-                  item.name === "Dashboard"
-                    ? "bg-[#E5F1E6] text-[#477B50]"
-                    : "text-[#778278] hover:bg-[#F2F7F2]"
-                }`}
+                className={navStyle(item.name === "Dashboard")}
               >
                 <span className="text-lg">{item.icon}</span>
                 {item.name}
               </Link>
             ))}
 
-            <div className="flex items-center gap-3 border-t border-[#EAEFEA] pt-4 mt-4">
-              <div className="w-10 h-10 rounded-full bg-[#DCEFE0] flex items-center justify-center text-[#47734F] font-bold">
+            <div className="flex items-center gap-3 border-t border-[#EAEFEA] dark:border-[#29352B] pt-4 mt-4">
+              <div className="w-10 h-10 rounded-full bg-[#DCEFE0] dark:bg-[#304532] flex items-center justify-center text-[#47734F] dark:text-[#B9EF80] font-bold">
                 D
               </div>
               <div>
@@ -129,13 +128,13 @@ function Dashboard() {
         )}
       </div>
 
-      {/* Main Content */}
+      {/* MAIN CONTENT */}
       <main className="md:ml-64 min-w-0 px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
 
-        {/* Topbar */}
+        {/* TOPBAR */}
         <header className="flex justify-between items-center mb-7 sm:mb-10 gap-3">
           <div className="min-w-0">
-            <p className="text-xs sm:text-sm text-[#89958A]">
+            <p className="text-xs sm:text-sm text-[#89958A] dark:text-[#9BA99C]">
               Tuesday, December 29, 2026
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold mt-1">
@@ -144,22 +143,22 @@ function Dashboard() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-            <button className="w-10 h-10 bg-white border border-[#E4EBE4] rounded-full text-gray-500">
+            <button className="w-10 h-10 bg-white dark:bg-[#202A22] border border-[#E4EBE4] dark:border-[#344136] rounded-full text-gray-500 dark:text-gray-300">
               ♧
             </button>
-            <div className="w-10 h-10 rounded-full bg-[#DCEFE0] flex items-center justify-center text-[#47734F] font-bold">
+            <div className="w-10 h-10 rounded-full bg-[#DCEFE0] dark:bg-[#304532] flex items-center justify-center text-[#47734F] dark:text-[#B9EF80] font-bold">
               D
             </div>
           </div>
         </header>
 
-        {/* Welcome Banner */}
-        <section className="relative overflow-hidden bg-gradient-to-r from-[#E3F0E3] via-[#EDF5E9] to-[#F2F6EA] rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-11 mb-8 sm:mb-9 border border-[#DFEBDD]">
+        {/* WELCOME BANNER */}
+        <section className="relative overflow-hidden bg-gradient-to-r from-[#E3F0E3] via-[#EDF5E9] to-[#F2F6EA] dark:from-[#263C2A] dark:via-[#202F24] dark:to-[#1B2920] rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-11 mb-8 sm:mb-9 border border-[#DFEBDD] dark:border-[#344B37]">
 
-          <div className="absolute -right-10 -top-20 w-72 h-72 bg-white/40 rounded-full blur-2xl" />
+          <div className="absolute -right-10 -top-20 w-72 h-72 bg-white/40 dark:bg-[#B9EF80]/5 rounded-full blur-2xl" />
 
           <div className="relative max-w-2xl">
-            <span className="text-xs font-bold tracking-widest text-[#64936B]">
+            <span className="text-xs font-bold tracking-widest text-[#64936B] dark:text-[#B9EF80]">
               YOUR CREATIVE SPACE
             </span>
 
@@ -169,7 +168,7 @@ function Dashboard() {
               Ready to build something amazing?
             </h2>
 
-            <p className="text-sm sm:text-base text-[#718274] mt-4 leading-7 max-w-xl">
+            <p className="text-sm sm:text-base text-[#718274] dark:text-[#C0CDC0] mt-4 leading-7 max-w-xl">
               Your next big idea deserves the right people.
               Discover projects, connect with collaborators and
               turn your ideas into reality.
@@ -178,14 +177,14 @@ function Dashboard() {
             <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-6">
               <Link
                 to="/projects/create"
-                className="inline-flex justify-center items-center gap-2 bg-[#477F60] hover:bg-[#35694D] text-white px-6 py-3 rounded-xl font-semibold text-sm transition"
+                className="inline-flex justify-center items-center gap-2 bg-[#477F60] dark:bg-[#B9EF80] hover:bg-[#35694D] dark:hover:bg-[#CDF9A0] text-white dark:text-[#172016] px-6 py-3 rounded-xl font-semibold text-sm transition"
               >
                 + Create Project
               </Link>
 
               <Link
                 to="/explore"
-                className="inline-flex justify-center items-center bg-[#60976B] hover:bg-[#4F855A] text-white px-6 py-3 rounded-xl text-sm font-semibold transition shadow-sm"
+                className="inline-flex justify-center items-center bg-[#60976B] dark:bg-[#354C39] hover:bg-[#4F855A] dark:hover:bg-[#405B45] text-white px-6 py-3 rounded-xl text-sm font-semibold transition shadow-sm"
               >
                 Explore ideas ↗
               </Link>
@@ -197,7 +196,7 @@ function Dashboard() {
           </div>
         </section>
 
-        {/* Stats */}
+        {/* STATS */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 mb-9 sm:mb-11">
           {[
             { number: "02", label: "Active Teams", icon: "♧" },
@@ -206,11 +205,11 @@ function Dashboard() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="bg-white border border-[#E5ECE5] rounded-2xl p-5 sm:p-6 hover:shadow-md hover:shadow-green-900/5 transition"
+              className="bg-white dark:bg-[#1A231C] border border-[#E5ECE5] dark:border-[#2D3A2F] rounded-2xl p-5 sm:p-6 hover:shadow-md hover:shadow-green-900/5 transition"
             >
               <div className="flex justify-between items-center">
-                <p className="text-sm text-[#89958A]">{stat.label}</p>
-                <span className="w-10 h-10 rounded-xl bg-[#EDF5ED] text-[#64936B] flex items-center justify-center text-xl">
+                <p className="text-sm text-[#89958A] dark:text-[#A1ADA3]">{stat.label}</p>
+                <span className="w-10 h-10 rounded-xl bg-[#EDF5ED] dark:bg-[#293B2C] text-[#64936B] dark:text-[#B9EF80] flex items-center justify-center text-xl">
                   {stat.icon}
                 </span>
               </div>
@@ -219,17 +218,17 @@ function Dashboard() {
           ))}
         </section>
 
-        {/* Recommended Projects */}
+        {/* RECOMMENDED PROJECTS */}
         <section className="mb-10 sm:mb-12">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3 mb-6">
             <div>
               <h2 className="text-xl font-bold">Picked for you</h2>
-              <p className="text-sm text-[#89958A] mt-1">
+              <p className="text-sm text-[#89958A] dark:text-[#A1ADA3] mt-1">
                 Projects you might love working on.
               </p>
             </div>
 
-            <Link to="/explore" className="text-sm font-semibold text-[#60976B] hover:underline self-start sm:self-auto">
+            <Link to="/explore" className="text-sm font-semibold text-[#60976B] dark:text-[#B9EF80] hover:underline self-start sm:self-auto">
               View all →
             </Link>
           </div>
@@ -238,14 +237,14 @@ function Dashboard() {
             {projects.map((project) => (
               <div
                 key={project.name}
-                className="min-w-0 bg-white border border-[#E5ECE5] rounded-2xl p-5 sm:p-6 hover:shadow-lg hover:shadow-green-900/5 transition duration-300"
+                className="min-w-0 bg-white dark:bg-[#1A231C] border border-[#E5ECE5] dark:border-[#2D3A2F] rounded-2xl p-5 sm:p-6 hover:shadow-lg hover:shadow-green-900/5 transition duration-300"
               >
                 <div className="flex justify-between items-start gap-3">
                   <div className={`w-12 h-12 shrink-0 ${project.color} rounded-xl flex items-center justify-center text-2xl`}>
                     {project.icon}
                   </div>
 
-                  <span className="bg-[#EFF6EF] text-[#598260] px-3 py-1.5 rounded-full text-xs font-semibold">
+                  <span className="bg-[#EFF6EF] dark:bg-[#293B2C] text-[#598260] dark:text-[#B9EF80] px-3 py-1.5 rounded-full text-xs font-semibold">
                     {project.level}
                   </span>
                 </div>
@@ -254,7 +253,7 @@ function Dashboard() {
                   {project.name}
                 </h3>
 
-                <p className="text-sm text-[#849085] mt-2 leading-6">
+                <p className="text-sm text-[#849085] dark:text-[#A1ADA3] mt-2 leading-6">
                   {project.description}
                 </p>
 
@@ -262,19 +261,19 @@ function Dashboard() {
                   {project.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="bg-[#F0F5EF] text-[#5E795F] px-3 py-1.5 rounded-lg text-xs font-medium"
+                      className="bg-[#F0F5EF] dark:bg-[#29342B] text-[#5E795F] dark:text-[#C0D6BD] px-3 py-1.5 rounded-lg text-xs font-medium"
                     >
                       {skill}
                     </span>
                   ))}
                 </div>
 
-                <div className="border-t border-[#EDF1ED] mt-6 pt-4 flex flex-wrap justify-between items-center gap-3">
-                  <span className="text-xs text-[#89958A]">
+                <div className="border-t border-[#EDF1ED] dark:border-[#2D3A2F] mt-6 pt-4 flex flex-wrap justify-between items-center gap-3">
+                  <span className="text-xs text-[#89958A] dark:text-[#A1ADA3]">
                     👥 {project.members} members
                   </span>
 
-                  <Link to="/explore" className="text-sm font-semibold text-[#60976B] hover:underline">
+                  <Link to="/explore" className="text-sm font-semibold text-[#60976B] dark:text-[#B9EF80] hover:underline">
                     View project →
                   </Link>
                 </div>
@@ -283,13 +282,13 @@ function Dashboard() {
           </div>
         </section>
 
-        {/* Recent Activity */}
+        {/* RECENT ACTIVITY */}
         <section className="mb-8">
           <h2 className="text-xl font-bold mb-5">Recent activity</h2>
 
-          <div className="bg-white border border-[#E5ECE5] rounded-2xl p-5 sm:p-6 space-y-6">
+          <div className="bg-white dark:bg-[#1A231C] border border-[#E5ECE5] dark:border-[#2D3A2F] rounded-2xl p-5 sm:p-6 space-y-6">
             <div className="flex items-center gap-3 sm:gap-4">
-              <div className="w-11 h-11 shrink-0 rounded-xl bg-[#EDF5ED] flex items-center justify-center text-lg">
+              <div className="w-11 h-11 shrink-0 rounded-xl bg-[#EDF5ED] dark:bg-[#293B2C] flex items-center justify-center text-lg">
                 ✧
               </div>
               <div className="min-w-0">
@@ -301,7 +300,7 @@ function Dashboard() {
             </div>
 
             <div className="flex items-center gap-3 sm:gap-4">
-              <div className="w-11 h-11 shrink-0 rounded-xl bg-[#F2F2E8] flex items-center justify-center text-lg">
+              <div className="w-11 h-11 shrink-0 rounded-xl bg-[#F2F2E8] dark:bg-[#30372A] flex items-center justify-center text-lg">
                 ♧
               </div>
               <div className="min-w-0">
@@ -314,8 +313,8 @@ function Dashboard() {
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="border-t border-[#E5ECE5] pt-6 mt-10 text-xs text-[#9AA59B] flex flex-col sm:flex-row justify-between gap-2">
+        {/* FOOTER */}
+        <footer className="border-t border-[#E5ECE5] dark:border-[#2D3A2F] pt-6 mt-10 text-xs text-[#9AA59B] flex flex-col sm:flex-row justify-between gap-2">
           <p>krew. — Find your people. Build your ideas.</p>
           <p>Made for creators.</p>
         </footer>
