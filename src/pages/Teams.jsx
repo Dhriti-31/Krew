@@ -209,12 +209,11 @@ function Teams() {
                     : "Keep building together"}
                 </span>
 
-                <button
-                  type="button"
-                  className="text-sm font-semibold text-[#548A69] dark:text-[#B9EF80] hover:text-[#397653] dark:hover:text-white transition"
-                >
-                  View Team →
-                </button>
+                <Link
+                to={`/teams/${team.name.toLowerCase().replaceAll(" ", "-")}`}
+                className="text-sm font-semibold text-[#548A69] dark:text-[#B9EF80] hover:text-[#397653] dark:hover:text-white transition">
+                View Team →
+              </Link>
               </div>
 
             </div>
