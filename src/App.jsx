@@ -20,14 +20,12 @@ function ThemeToggle() {
     <button
       onClick={toggleTheme}
       aria-label="Toggle theme"
-      className="fixed bottom-6 right-6 z-[100] w-12 h-12 rounded-full bg-[#B9EF80] text-[#172016] shadow-lg flex items-center justify-center text-xl hover:scale-110 transition"
+      className="fixed bottom-6 right-6 z-[100] w-12 h-12 rounded-full bg-[#B9EF80] text-[#172016] shadow-lg flex items-center justify-center text-xl hover:scale-110 transition"    
     >
       {theme === "light" ? "☾" : "☀"}
     </button>
   );
 }
-
-
 
 function App() {
   return (
@@ -47,11 +45,9 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/projects/create" element={<CreateProject />} />
         <Route path="/projects/submit" element={<SubmitProject />} />
-
       </Routes>
-       </BrowserRouter>
-    </ThemeProvider>
-    // </BrowserRouter>
+      </BrowserRouter>
+      </ThemeProvider>
   );
 }
 
