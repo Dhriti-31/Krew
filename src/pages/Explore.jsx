@@ -192,9 +192,6 @@ function Explore() {
             <h1 className="text-3xl sm:text-4xl font-bold">
               Explore Ideas
             </h1>
-            <p className="text-gray-500 dark:text-[#A1ADA3] mt-2 text-sm sm:text-base">
-              Pick a problem worth solving with a team.
-            </p>
           </div>
 
           <Link
@@ -247,9 +244,6 @@ function Explore() {
             <h2 className="text-xl sm:text-2xl font-bold text-[#233428] dark:text-[#EDF4EA]">
               Ideas worth building
             </h2>
-            <p className="text-sm text-[#89958A] dark:text-[#A1ADA3] mt-2">
-              Find a project that matches your interests and skills.
-            </p>
           </div>
 
           <span className="text-sm font-medium text-[#6F8072] dark:text-[#A1ADA3]">

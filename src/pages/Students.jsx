@@ -172,10 +172,6 @@ function Students() {
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
             Find your people.
           </h1>
-
-          <p className="text-gray-500 dark:text-[#A1ADA3] mt-3">
-            Discover students who share your interests and are ready to build.
-          </p>
         </div>
 
         {/* Search and Filters */}

@@ -161,10 +161,6 @@ function Showcase() {
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
               The Krew Showcase.
             </h1>
-
-            <p className="text-gray-500 dark:text-[#A1ADA3] mt-3 text-base sm:text-lg">
-              Ideas become projects. Projects become something bigger.
-            </p>
           </div>
 
           <Link

@@ -101,10 +101,6 @@ function Saved() {
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
               Saved Ideas
             </h1>
-
-            <p className="text-gray-500 dark:text-[#A1ADA3] mt-3">
-              Keep your favourite ideas close. Your next big project might be here.
-            </p>
           </div>
 
           <Link

@@ -115,10 +115,6 @@ function Profile() {
             <h1 className="text-3xl sm:text-4xl font-bold">
               My Profile
             </h1>
-
-            <p className="text-gray-500 dark:text-[#A1ADA3] mt-2 text-sm sm:text-base">
-              Let people know who you are and what you love building.
-            </p>
           </div>
 
           <button
