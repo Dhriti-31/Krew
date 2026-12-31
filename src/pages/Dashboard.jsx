@@ -12,6 +12,7 @@ function Dashboard() {
     { name: "Explore Ideas", icon: "✧", path: "/explore" },
     { name: "Find Collaborators", icon: "◎", path: "/students" },
     { name: "My Teams", icon: "♧", path: "/teams" },
+    { name: "Communities", icon: "🌐", path: "/communities" },
     { name: "Saved Ideas", icon: "♡", path: "/saved" },
     { name: "Showcase", icon: "✦", path: "/showcase" },
     { name: "My Profile", icon: "◉", path: "/profile" },
