@@ -45,6 +45,7 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/projects/create" element={<CreateProject />} />
         <Route path="/projects/submit" element={<SubmitProject />} />
+        {/* <Route path="/students/:studentId" element={<StudentProfile />} /> */}
       </Routes>
       </BrowserRouter>
       </ThemeProvider>
