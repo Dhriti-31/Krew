@@ -1,8 +1,10 @@
 
 import { useState } from "react";
+import { useConnections } from "../context/ConnectionsContext";
 import { Link } from "react-router-dom";
 
 function Dashboard() {
+  const { receivedRequests } = useConnections();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navigation = [
@@ -143,9 +145,19 @@ function Dashboard() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-            <button className="w-10 h-10 bg-white dark:bg-[#202A22] border border-[#E4EBE4] dark:border-[#344136] rounded-full text-gray-500 dark:text-gray-300">
-              ♧
-            </button>
+            <Link
+  to="/connections"
+  aria-label="Open Connections Hub"
+  className="relative w-10 h-10 bg-white dark:bg-[#202A22] border border-[#E4EBE4] dark:border-[#344136] rounded-full text-gray-500 dark:text-gray-300 flex items-center justify-center hover:bg-[#EDF5ED] dark:hover:bg-[#293B2C] transition"
+>
+  <span className="text-xl">♧</span>
+
+  {receivedRequests.length > 0 && (
+    <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
+      {receivedRequests.length}
+    </span>
+  )}
+</Link>
             <div className="w-10 h-10 rounded-full bg-[#DCEFE0] dark:bg-[#304532] flex items-center justify-center text-[#47734F] dark:text-[#B9EF80] font-bold">
               D
             </div>

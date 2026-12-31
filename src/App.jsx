@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
+import { ConnectionsProvider } from "./context/ConnectionsContext";
+
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -12,6 +14,8 @@ import Showcase from "./pages/Showcase";
 import Profile from "./pages/Profile";
 import CreateProject from "./pages/CreateProject";
 import SubmitProject from "./pages/SubmitProject";
+import StudentProfile from "./pages/StudentProfile";
+import Connections from "./pages/Connections";
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -22,7 +26,7 @@ function ThemeToggle() {
       aria-label="Toggle theme"
       className="fixed bottom-6 right-6 z-[100] w-12 h-12 rounded-full bg-[#B9EF80] text-[#172016] shadow-lg flex items-center justify-center text-xl hover:scale-110 transition"    
     >
-      {theme === "light" ? "☾" : "☀"}
+    {theme === "light" ? "☾" : "☀"}
     </button>
   );
 }
@@ -30,6 +34,7 @@ function ThemeToggle() {
 function App() {
   return (
     <ThemeProvider>
+      <ConnectionsProvider>
     <BrowserRouter>
      <ThemeToggle />
       <Routes>
@@ -45,9 +50,12 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/projects/create" element={<CreateProject />} />
         <Route path="/projects/submit" element={<SubmitProject />} />
-        {/* <Route path="/students/:studentId" element={<StudentProfile />} /> */}
+        <Route path="/students/:studentId" element={<StudentProfile />} />
+        <Route path="/students/:studentId" element={<StudentProfile />} />
+        <Route path="/connections" element={<Connections />} />
       </Routes>
       </BrowserRouter>
+      </ConnectionsProvider>
       </ThemeProvider>
   );
 }

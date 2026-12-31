@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useConnections } from "../context/ConnectionsContext";
 import { Link } from "react-router-dom";
 
 const students = [
@@ -67,8 +68,12 @@ const students = [
 function Students() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All Students");
-  const [connected, setConnected] = useState([]);
-
+  const {
+    sentRequests,
+    acceptedConnections,
+    receivedRequests,
+    sendRequest,
+  } = useConnections();
   const filters = [
     "All Students",
     "Frontend",
@@ -103,13 +108,13 @@ function Students() {
     return matchesSearch && matchesFilter;
   });
 
-  const toggleConnect = (name) => {
-    setConnected((previous) =>
-      previous.includes(name)
-        ? previous.filter((item) => item !== name)
-        : [...previous, name]
-    );
-  };
+  // const toggleConnect = (name) => {
+  //   setConnected((previous) =>
+  //     previous.includes(name)
+  //       ? previous.filter((item) => item !== name)
+  //       : [...previous, name]
+  //   );
+  // };
 
    return (
     <div className="min-h-screen bg-[#F8FAF8] dark:bg-[#101510] text-gray-900 dark:text-[#EDF4EA] transition-colors duration-300">
@@ -134,6 +139,17 @@ function Students() {
             <Link to="/teams" className="hover:text-[#4D946F] dark:hover:text-[#B9EF80]">
               My Teams
             </Link>
+           <Link
+             to="/connections"
+             className="relative flex items-center gap-1 hover:text-[#4D946F] dark:hover:text-[#B9EF80]">
+            <span className="text-xl">♧</span>
+             Connections
+             {receivedRequests.length > 0 && (
+            <span className="bg-red-500 text-white text-[10px] rounded-full min-w-5 h-5 flex items-center justify-center px-1">
+             {receivedRequests.length}
+            </span>
+             )}
+           </Link>
             <Link to="/profile" className="w-9 h-9 rounded-full bg-[#DDF0E4] dark:bg-[#304532] text-[#397653] dark:text-[#B9EF80] flex items-center justify-center font-bold">
               D
             </Link>
@@ -277,18 +293,33 @@ function Students() {
                     View Profile
                   </Link>
 
-                  <button
-                    onClick={() => toggleConnect(student.name)}
-                    className={`flex-1 rounded-xl py-2.5 text-xs font-semibold transition ${
-                      connected.includes(student.name)
-                        ? "bg-[#E8F4EC] text-[#397653] dark:bg-[#304532] dark:text-[#B9EF80]"
-                        : "bg-[#79B99A] dark:bg-[#B9EF80] text-white dark:text-[#172016] hover:bg-[#609F80] dark:hover:bg-[#CDF9A0]"
-                    }`}
-                  >
-                    {connected.includes(student.name)
-                      ? "Request Sent ✓"
-                      : "+ Connect"}
-                  </button>
+                  {(() => {
+  const isSent = sentRequests.some(
+    (item) => item.name === student.name
+  );
+
+  const isConnected = acceptedConnections.some(
+    (item) => item.name === student.name
+  );
+
+  return (
+    <button
+      onClick={() => sendRequest(student)}
+      disabled={isSent || isConnected}
+      className={`flex-1 rounded-xl py-2.5 text-xs font-semibold transition ${
+        isConnected || isSent
+          ? "bg-[#E8F4EC] text-[#397653] dark:bg-[#304532] dark:text-[#B9EF80] cursor-default"
+          : "bg-[#79B99A] dark:bg-[#B9EF80] text-white dark:text-[#172016] hover:bg-[#609F80]"
+      }`}
+    >
+      {isConnected
+        ? "Connected ✓"
+        : isSent
+        ? "Request Sent ✓"
+        : "+ Connect"}
+    </button>
+  );
+})()}
 
                 </div>
               </div>
