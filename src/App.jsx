@@ -18,6 +18,7 @@ import StudentProfile from "./pages/StudentProfile";
 import Connections from "./pages/Connections";
 import TeamWorkspace from "./pages/TeamWorkspace";
 import Communities from "./pages/Communities";
+import CommunityWorkspace from "./pages/CommunityWorkspace";
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -57,7 +58,7 @@ function App() {
         <Route path="/connections" element={<Connections />} />
         <Route path="/teams/:teamId" element={<TeamWorkspace />} />
         <Route path="/communities" element={<Communities />} />
-      </Routes>
+        <Route path="/communities/:communityId" element={<CommunityWorkspace />}/>      </Routes>
       </BrowserRouter>
       </ConnectionsProvider>
       </ThemeProvider>
