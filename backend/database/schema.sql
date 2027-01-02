@@ -145,3 +145,52 @@ CREATE TABLE messages (
         (team_id IS NULL AND group_id IS NOT NULL)
     )
 );
+
+-- 9. CONNECTIONS TABLE
+CREATE TABLE connections (
+    id SERIAL PRIMARY KEY,
+    sender_id INTEGER NOT NULL,
+    receiver_id INTEGER NOT NULL,
+    status VARCHAR(20) DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (sender_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (receiver_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    UNIQUE (sender_id, receiver_id),
+
+    CHECK (sender_id <> receiver_id),
+
+    CHECK (status IN ('pending', 'accepted', 'rejected'))
+);
+
+-- 10. PROBLEMS TABLE
+CREATE TABLE problems (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    description TEXT NOT NULL,
+    category VARCHAR(100),
+    affected_people TEXT,
+    tech_solution_potential VARCHAR(20) DEFAULT 'maybe',
+    status VARCHAR(30) DEFAULT 'open',
+    created_by INTEGER NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (created_by)
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    CHECK (
+        tech_solution_potential IN ('yes', 'no', 'maybe')
+    ),
+
+    CHECK (
+        status IN ('open', 'in_discussion', 'solving', 'solved')
+    )
+);
