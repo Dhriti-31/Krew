@@ -212,3 +212,20 @@ CREATE TABLE problem_experiences (
 
     UNIQUE (problem_id, user_id)
 );
+
+-- 12. PROBLEM SUGGESTIONS TABLE
+CREATE TABLE problem_suggestions (
+    id SERIAL PRIMARY KEY,
+    problem_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    suggestion TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (problem_id)
+        REFERENCES problems(id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
