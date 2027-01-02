@@ -1,16 +1,41 @@
 const express = require("express");
 const cors = require("cors");
-const authRoutes = require("./routes/authRoutes");
 require("dotenv").config();
+
+const authRoutes = require("./routes/authRoutes");
+const pool = require("./config/db");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use("/api/auth", authRoutes);
 
+// Home route
 app.get("/", (req, res) => {
   res.send("Welcome to Krew Backend! 🚀");
+});
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
+// Database connection test
+app.get("/api/db-check", async (req, res) => {
+  try {
+    const result = await pool.query("SELECT NOW()");
+
+    res.json({
+      success: true,
+      message: "Krew database connected successfully! 💚",
+      time: result.rows[0].now,
+    });
+  } catch (error) {
+    console.error("Database error:", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Database connection failed.",
+    });
+  }
 });
 
 const PORT = process.env.PORT || 5000;
