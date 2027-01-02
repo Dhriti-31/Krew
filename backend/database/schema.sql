@@ -28,3 +28,41 @@ CREATE TABLE projects (
         REFERENCES users(id)
         ON DELETE CASCADE
 );
+
+-- 3. TEAMS TABLE
+CREATE TABLE teams (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    description TEXT,
+    project_id INTEGER,
+    team_lead_id INTEGER NOT NULL,
+    max_members INTEGER DEFAULT 6,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (project_id)
+        REFERENCES projects(id)
+        ON DELETE SET NULL,
+
+    FOREIGN KEY (team_lead_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+-- 3. TEAM MEMBERS TABLE
+CREATE TABLE team_members (
+    id SERIAL PRIMARY KEY,
+    team_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    role VARCHAR(30) DEFAULT 'member',
+    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (team_id)
+        REFERENCES teams(id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    UNIQUE (team_id, user_id)
+);
