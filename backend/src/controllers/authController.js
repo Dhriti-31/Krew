@@ -118,4 +118,34 @@ const login = async (req, res) => {
   }
 };
 
-module.exports = { signup, login };
+const getMe = async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, name, email, college_id, roll_number, role, created_at
+       FROM users
+       WHERE id = $1`,
+      [req.user.id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found.",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      user: result.rows[0],
+    });
+  } catch (error) {
+    console.error("Get profile error:", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to fetch user profile.",
+    });
+  }
+};
+
+module.exports = { signup, login, getMe };
