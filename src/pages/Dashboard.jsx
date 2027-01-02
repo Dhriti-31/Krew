@@ -1,11 +1,19 @@
 
 import { useState } from "react";
 import { useConnections } from "../context/ConnectionsContext";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Dashboard() {
   const { receivedRequests } = useConnections();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
 
   const navigation = [
     { name: "Dashboard", icon: "⌂", path: "/dashboard" },
@@ -127,6 +135,16 @@ function Dashboard() {
                 <p className="text-xs text-[#929D93]">Student · KIIT</p>
               </div>
             </div>
+
+            <button
+              onClick={() => {
+                closeMenu();
+                handleLogout();
+              }}
+              className="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#477A55] dark:text-[#B9EF80] border border-[#DCE7D9] dark:border-[#405343] hover:bg-[#EDF5ED] dark:hover:bg-[#293B2C] transition"
+            >
+              Logout
+            </button>
           </nav>
         )}
       </div>
@@ -147,18 +165,26 @@ function Dashboard() {
 
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <Link
-  to="/connections"
-  aria-label="Open Connections Hub"
-  className="relative w-10 h-10 bg-white dark:bg-[#202A22] border border-[#E4EBE4] dark:border-[#344136] rounded-full text-gray-500 dark:text-gray-300 flex items-center justify-center hover:bg-[#EDF5ED] dark:hover:bg-[#293B2C] transition"
->
-  <span className="text-xl">♧</span>
+              to="/connections"
+              aria-label="Open Connections Hub"
+              className="relative w-10 h-10 bg-white dark:bg-[#202A22] border border-[#E4EBE4] dark:border-[#344136] rounded-full text-gray-500 dark:text-gray-300 flex items-center justify-center hover:bg-[#EDF5ED] dark:hover:bg-[#293B2C] transition"
+            >
+              <span className="text-xl">♧</span>
 
-  {receivedRequests.length > 0 && (
-    <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
-      {receivedRequests.length}
-    </span>
-  )}
-</Link>
+              {receivedRequests.length > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
+                  {receivedRequests.length}
+                </span>
+              )}
+            </Link>
+
+            <button
+              onClick={handleLogout}
+              className="px-3 py-2 rounded-xl text-sm font-semibold text-[#477A55] dark:text-[#B9EF80] border border-[#DCE7D9] dark:border-[#405343] hover:bg-[#EDF5ED] dark:hover:bg-[#293B2C] transition"
+            >
+              Logout
+            </button>
+
             <div className="w-10 h-10 rounded-full bg-[#DCEFE0] dark:bg-[#304532] flex items-center justify-center text-[#47734F] dark:text-[#B9EF80] font-bold">
               D
             </div>
@@ -167,7 +193,6 @@ function Dashboard() {
 
         {/* WELCOME BANNER */}
         <section className="relative overflow-hidden bg-gradient-to-r from-[#E3F0E3] via-[#EDF5E9] to-[#F2F6EA] dark:from-[#263C2A] dark:via-[#202F24] dark:to-[#1B2920] rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-11 mb-8 sm:mb-9 border border-[#DFEBDD] dark:border-[#344B37]">
-
           <div className="absolute -right-10 -top-20 w-72 h-72 bg-white/40 dark:bg-[#B9EF80]/5 rounded-full blur-2xl" />
 
           <div className="relative max-w-2xl">
