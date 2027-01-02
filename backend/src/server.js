@@ -4,7 +4,7 @@ const cors = require("cors");
 const authorizeRoles = require("./middleware/roleMiddleware");
 const usersRoutes = require("./routes/usersRoutes");
 const connectionsRoutes = require("./routes/connectionsRoutes");
-
+const teamsRoutes = require("./routes/teamsRoutes");
 
 const verifyToken = require("./middleware/authMiddleware");
 const authRoutes = require("./routes/authRoutes");
@@ -24,6 +24,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/users", usersRoutes);
 app.use("/api/connections", connectionsRoutes);
+app.use("/api/teams", teamsRoutes);
 
 // Database connection test
 app.get("/api/db-check", async (req, res) => {
