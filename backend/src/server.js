@@ -3,7 +3,8 @@ const express = require("express");
 const cors = require("cors");
 const authorizeRoles = require("./middleware/roleMiddleware");
 const usersRoutes = require("./routes/usersRoutes");
-require("dotenv").config();
+const connectionsRoutes = require("./routes/connectionsRoutes");
+
 
 const verifyToken = require("./middleware/authMiddleware");
 const authRoutes = require("./routes/authRoutes");
@@ -22,6 +23,7 @@ app.get("/", (req, res) => {
 // Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/users", usersRoutes);
+app.use("/api/connections", connectionsRoutes);
 
 // Database connection test
 app.get("/api/db-check", async (req, res) => {
