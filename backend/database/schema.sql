@@ -98,3 +98,50 @@ CREATE TABLE community_members (
 
     UNIQUE (community_id, user_id)
 );
+
+-- 7. COMMUNITY GROUPS TABLE
+CREATE TABLE community_groups (
+    id SERIAL PRIMARY KEY,
+    community_id INTEGER NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    description TEXT,
+    group_type VARCHAR(30) DEFAULT 'discussion',
+    created_by INTEGER NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (community_id)
+        REFERENCES communities(id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (created_by)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+-- 8. MESSAGES TABLE
+CREATE TABLE messages (
+    id SERIAL PRIMARY KEY,
+    sender_id INTEGER NOT NULL,
+    team_id INTEGER,
+    group_id INTEGER,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (sender_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (team_id)
+        REFERENCES teams(id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (group_id)
+        REFERENCES community_groups(id)
+        ON DELETE CASCADE,
+
+    CHECK (
+        (team_id IS NOT NULL AND group_id IS NULL)
+        OR
+        (team_id IS NULL AND group_id IS NOT NULL)
+    )
+);
