@@ -229,3 +229,19 @@ CREATE TABLE problem_suggestions (
         REFERENCES users(id)
         ON DELETE CASCADE
 );
+
+ALTER TABLE users
+ADD COLUMN bio TEXT DEFAULT '',
+ADD COLUMN skills TEXT[] DEFAULT '{}',
+ADD COLUMN interests TEXT[] DEFAULT '{}',
+ADD COLUMN profile_picture_url TEXT;
+
+CREATE TABLE team_join_requests (
+    id SERIAL PRIMARY KEY,
+    team_id INTEGER NOT NULL REFERENCES teams(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    status VARCHAR(20) DEFAULT 'pending'
+        CHECK (status IN ('pending', 'approved', 'rejected')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (team_id, user_id)
+);
