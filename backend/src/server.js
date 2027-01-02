@@ -1,6 +1,7 @@
 
 const express = require("express");
 const cors = require("cors");
+const authorizeRoles = require("./middleware/roleMiddleware");
 require("dotenv").config();
 
 const verifyToken = require("./middleware/authMiddleware");
@@ -48,6 +49,19 @@ app.get("/api/protected", verifyToken, (req, res) => {
     user: req.user,
   });
 });
+
+app.get(
+  "/api/team-lead-check",
+  verifyToken,
+  authorizeRoles("team_lead"),
+  (req, res) => {
+    res.json({
+      success: true,
+      message: "Welcome, Team Lead! 💚",
+    });
+  }
+);
+
 
 const PORT = process.env.PORT || 5000;
 
