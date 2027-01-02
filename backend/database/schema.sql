@@ -66,3 +66,35 @@ CREATE TABLE team_members (
 
     UNIQUE (team_id, user_id)
 );
+-- 5. COMMUNITIES TABLE
+CREATE TABLE communities (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    description TEXT,
+    category VARCHAR(100),
+    created_by INTEGER NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (created_by)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+-- 6. COMMUNITY MEMBERS TABLE
+CREATE TABLE community_members (
+    id SERIAL PRIMARY KEY,
+    community_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    role VARCHAR(30) DEFAULT 'member',
+    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (community_id)
+        REFERENCES communities(id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    UNIQUE (community_id, user_id)
+);
