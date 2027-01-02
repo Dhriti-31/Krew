@@ -7,7 +7,7 @@ const connectionsRoutes = require("./routes/connectionsRoutes");
 const teamsRoutes = require("./routes/teamsRoutes");
 const communitiesRoutes = require("./routes/communitiesRoutes");
 const problemRoutes = require("./routes/problemRoutes");
-
+const projectsRoutes = require("./routes/projectsRoutes");
 
 const verifyToken = require("./middleware/authMiddleware");
 const authRoutes = require("./routes/authRoutes");
@@ -30,7 +30,7 @@ app.use("/api/connections", connectionsRoutes);
 app.use("/api/teams", teamsRoutes);
 app.use("/api/communities", communitiesRoutes);
 app.use("/api/problems", problemRoutes);
-
+app.use("/api/projects", projectsRoutes);
 
 // Database connection test
 app.get("/api/db-check", async (req, res) => {
