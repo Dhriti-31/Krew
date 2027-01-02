@@ -1,7 +1,9 @@
+
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+const verifyToken = require("./middleware/authMiddleware");
 const authRoutes = require("./routes/authRoutes");
 const pool = require("./config/db");
 
@@ -36,6 +38,15 @@ app.get("/api/db-check", async (req, res) => {
       message: "Database connection failed.",
     });
   }
+});
+
+// Protected test route
+app.get("/api/protected", verifyToken, (req, res) => {
+  res.json({
+    success: true,
+    message: "Welcome! You are authenticated. 💚",
+    user: req.user,
+  });
 });
 
 const PORT = process.env.PORT || 5000;
