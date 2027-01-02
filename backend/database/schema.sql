@@ -194,3 +194,21 @@ CREATE TABLE problems (
         status IN ('open', 'in_discussion', 'solving', 'solved')
     )
 );
+
+-- 11. PROBLEM EXPERIENCES TABLE
+CREATE TABLE problem_experiences (
+    id SERIAL PRIMARY KEY,
+    problem_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    shared_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (problem_id)
+        REFERENCES problems(id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    UNIQUE (problem_id, user_id)
+);
